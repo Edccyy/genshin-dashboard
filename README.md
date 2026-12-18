@@ -7,8 +7,6 @@ déployée en ligne, alimentée en direct par un **Google Sheet** privé.
 ![Vue globale d'un joueur](docs/vue-globale.png)
 
 > Captures réalisées sur le **profil de démonstration TEST** de l'application en ligne.
-> Un jeu de données entièrement fictif peut aussi être généré avec
-> [`scripts/generate_demo.py`](scripts/generate_demo.py).
 
 ---
 
@@ -66,7 +64,6 @@ flowchart LR
 | `data.py` | Lecture du Sheet (compte de service ou lien public), normalisation des colonnes, détection des joueurs, calcul des notes |
 | `themes.py` | Système de couleurs : 2 couleurs par profil, toutes les teintes en sont dérivées |
 | `make_secrets.py` | Convertit la clé JSON Google en secrets Streamlit, sans l'envoyer nulle part |
-| `scripts/generate_demo.py` | Génère un classeur de démonstration aux données fictives |
 
 ## Choix techniques
 
@@ -92,8 +89,9 @@ rang : S ≥ 9 · A ≥ 7,5 · B ≥ 6 · C ≥ 4 · D sinon
 
 ```bash
 pip install -r requirements.txt
-python scripts/generate_demo.py source.xlsx Genshin_Demo.xlsx   # facultatif : données fictives
-GENSHIN_XLSX=Genshin_Demo.xlsx streamlit run app.py              # lecture d'un fichier local
+streamlit run app.py
+# ou, pour lire un classeur Excel local au lieu du Google Sheet :
+GENSHIN_XLSX=classeur.xlsx streamlit run app.py
 ```
 
 Pour lire un Google Sheet, copier `secrets.example.toml` vers `.streamlit/secrets.toml` et le compléter
@@ -103,7 +101,6 @@ Pour lire un Google Sheet, copier `secrets.example.toml` vers `.streamlit/secret
 
 Hébergé sur **Streamlit Community Cloud** à partir de ce dépôt (fichier principal `app.py`).
 Chaque mise à jour de la branche `main` redéploie l'application automatiquement.
-Le même dépôt peut alimenter plusieurs applications (production, démonstration) avec des secrets différents.
 
 ---
 
