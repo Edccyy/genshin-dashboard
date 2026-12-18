@@ -112,5 +112,3 @@ Hébergé sur **Streamlit Community Cloud** à partir de ce dépôt (fichier pri
 Chaque mise à jour de la branche `main` redéploie l'application automatiquement.
 
 ---
-
-*Projet réalisé par [Edccyy](https://github.com/Edccyy) — Data Analyst / Data Scientist.*
