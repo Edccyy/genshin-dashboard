@@ -19,7 +19,7 @@ st.set_page_config(page_title="Genshin Dashboard", page_icon="✦", layout="wide
 
 FONT = "Inter, 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif"
 PLOT_CFG = {"displayModeBar": False}
-FILTER_KEYS = ("f_rarete", "f_elem", "f_arme", "f_role", "f_spec")
+FILTER_KEYS = ("f_rarete", "f_elem", "f_arme", "f_role", "f_spec", "f_const")
 SPEC_ICONS = {"Lunar": "☾", "Stellar": "✦", "Hexe": "⬡"}
 SPEC_LABELS = {"Lunar": "Lunar", "Stellar": "Stellar", "Hexe": "Hexerei"}
 GRADE_COLORS = {"S": "#e9a23b", "A": "#16a34a", "B": "#3b82f6", "C": "#f97316", "D": "#ef4444"}
@@ -105,6 +105,14 @@ section[data-testid="stSidebar"] [data-testid="stTextInput"] input {{ background
 section[data-testid="stSidebar"] button[kind="primaryFormSubmit"] {{ background: {t.accent}; border-color: {t.accent};
     font-weight: 700; width: 100%; }}
 section[data-testid="stSidebar"] button[kind="primaryFormSubmit"] p {{ color: #fff !important; }}
+.empty-list {{ color: #dc2626; font-size: .8rem; font-weight: 600; text-align: center; }}
+[class*="st-key-card_tall_"] [data-testid="stButtonGroup"] {{ margin-top: .45rem; }}
+[class*="st-key-card_tall_"] [data-testid="stButtonGroup"] button {{ padding: 0 .55rem; min-height: 1.75rem; }}
+[class*="st-key-card_tall_"] [data-testid="stButtonGroup"] button[aria-pressed="true"],
+[class*="st-key-card_tall_"] [data-testid="stButtonGroup"] button[kind="pillsActive"] {{
+    background: {t.accent}; border-color: {t.accent}; color: #fff; }}
+[class*="st-key-card_tall_"] [data-testid="stButtonGroup"] button[aria-pressed="true"] *,
+[class*="st-key-card_tall_"] [data-testid="stButtonGroup"] button[kind="pillsActive"] * {{ color: #fff; }}
 .lock {{ text-align: center; padding: 1.2rem 0 .4rem 0; }}
 .lock-ico {{ font-size: 2.4rem; }}
 .lock-t {{ font-size: 1.25rem; font-weight: 800; color: {t.text}; margin-top: .3rem; }}
@@ -203,7 +211,7 @@ section[data-testid="stSidebar"] button[kind="primaryFormSubmit"] p {{ color: #f
 .prio {{ text-align: center; }}
 .prio .pill {{ font-size: .85rem; padding: 4px 16px; }}
 .fiche {{ text-align: center; padding: .3rem 0 0 0; }}
-.fiche .avatar {{ width: 74px; height: 74px; border-radius: 50%; margin: .9rem auto .6rem auto;
+.fiche .avatar {{ width: 64px; height: 64px; border-radius: 50%; margin: .4rem auto .4rem auto;
     display: grid; place-items: center; font-size: 1.9rem; font-weight: 800; color: #fff; }}
 .fiche .name {{ font-size: 1.45rem; font-weight: 800; color: {t.text}; }}
 .fiche .sub {{ color: {t.muted}; margin: .15rem 0 .7rem 0; font-size: .92rem; }}
@@ -482,6 +490,10 @@ def sidebar_filters(base: pd.DataFrame) -> pd.DataFrame:
     sel_role = sb.multiselect("Rôles", sorted(base["Roles_list"].explode().dropna().unique()),
                               placeholder="Tout", key="f_role")
     sel_spec = sb.multiselect("Spécialités", data.SPECIALITES, placeholder="Tout", key="f_spec")
+    sel_const = []
+    if "Constellation" in base.columns:  # profils joueurs uniquement
+        sel_const = sb.multiselect("Constellations", [f"C{i}" for i in range(7)], placeholder="Tout",
+                                   key="f_const")
     sb.button("Réinitialiser les filtres", on_click=reset_filters)
 
     mask = pd.Series(True, index=base.index)
@@ -490,6 +502,7 @@ def sidebar_filters(base: pd.DataFrame) -> pd.DataFrame:
     if sel_arme: mask &= base["Arme"].isin(sel_arme)
     if sel_role: mask &= base["Roles_list"].apply(lambda rs: any(r in sel_role for r in rs))
     if sel_spec: mask &= base["Spécialité"].apply(lambda s: any(x in s for x in sel_spec))
+    st.session_state["_const_filter"] = {int(c[1]) for c in sel_const}
     return base[mask]
 
 
@@ -497,6 +510,9 @@ def sidebar_filters(base: pd.DataFrame) -> pd.DataFrame:
 def page_global(profile: str, df_all: pd.DataFrame, t: Theme) -> None:
     filtered = sidebar_filters(df_all)
     owned = filtered[filtered["Possédé"]]
+    wanted = st.session_state.get("_const_filter") if profile != "Global" else None
+    if wanted:  # constellations : ne concerne que les personnages possédés
+        owned = owned[owned["Constellation"].isin(wanted)]
     is_player = profile != "Global"
     header("Vue globale" if is_player else "Base de données", profile if is_player else "Tous les personnages",
            len(owned), len(filtered))
@@ -602,7 +618,18 @@ def page_character(profile: str, df_all: pd.DataFrame, t: Theme) -> None:
     with left:
         with card("tall"):
             card_title("Personnage")
-            name = st.selectbox("Personnage", owned["Nom"], label_visibility="collapsed")
+            cons_sel = st.pills("Constellations", [f"C{i}" for i in range(7)], selection_mode="multi",
+                                key="perso_const", label_visibility="collapsed")
+            pool = owned
+            if cons_sel:
+                pool = owned[owned["Constellation"].isin({int(c[1]) for c in cons_sel})]
+            if pool.empty:
+                md(st, '<div class="empty-list">Aucun personnage avec ces constellations.</div>',
+                   unsafe_allow_html=True)
+                pool = owned
+            cons_of = dict(zip(pool["Nom"], pool["Constellation"]))
+            name = st.selectbox("Personnage", pool["Nom"], label_visibility="collapsed",
+                                format_func=lambda n: f"{n}  ·  C{int(cons_of[n])}" if pd.notna(cons_of[n]) else n)
             row = owned[owned["Nom"] == name].iloc[0]
             ecol = ELEM_COLORS.get(_k(row["Element"]), t.accent)
             roles = "".join(pill(r, t.primary) for r in row["Roles_list"])
