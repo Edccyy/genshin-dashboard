@@ -6,8 +6,9 @@ déployée en ligne, alimentée en direct par un **Google Sheet** privé.
 
 ![Vue globale d'un joueur](docs/vue-globale.png)
 
-> Les captures utilisent un jeu de **données fictives** (joueurs Camille, Hugo, Léa, Yanis),
-> généré par [`scripts/generate_demo.py`](scripts/generate_demo.py).
+> Captures réalisées sur le **profil de démonstration TEST** de l'application en ligne.
+> Un jeu de données entièrement fictif peut aussi être généré avec
+> [`scripts/generate_demo.py`](scripts/generate_demo.py).
 
 ---
 
