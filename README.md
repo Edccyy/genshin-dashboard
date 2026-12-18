@@ -4,7 +4,7 @@ Tableau de bord web de suivi de collection pour un groupe de joueurs de *Genshin
 Projet personnel : migration d'un rapport **Power BI** vers une application **Python / Streamlit**
 déployée en ligne, alimentée en direct par un **Google Sheet** privé.
 
-**[▶ Voir la démo en ligne](https://genshin-dashboard-vlqnk88pq5j2g2zgrwocc4.streamlit.app)** — se connecter avec le profil `TEST` (code communiqué sur demande)
+**[▶ Voir la démo en ligne](https://genshin-dashboard-vlqnk88pq5j2g2zgrwocc4.streamlit.app)** — se connecter avec le profil `TEST` et le code `demo1`
 <br><sub>L'application peut mettre une trentaine de secondes à se réveiller si elle n'a pas été ouverte récemment.</sub>
 
 ![Vue globale d'un joueur](docs/vue-globale.png)
