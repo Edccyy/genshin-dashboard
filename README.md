@@ -85,6 +85,12 @@ note = 3 × (niveau − 1) / 89  +  7 × moyenne pondérée des talents
 rang : S ≥ 9 · A ≥ 7,5 · B ≥ 6 · C ≥ 4 · D sinon
 ```
 
+Pourquoi `(niveau − 1) / 89` et non `niveau / 90` : dans le jeu, le niveau d'un personnage va de 1 à 90
+et celui d'un talent de 1 à 10, jamais de 0. Retrancher 1 fait correspondre le minimum du jeu à 0 point
+et le maximum à la note complète. Avec `niveau / 90` et `talent / 10`, un personnage jamais monté
+(niveau 20, talents à 1) obtiendrait déjà 1,4/10 au lieu de 0,6/10, dont 0,7 point « offert »
+simplement parce qu'un talent commence au niveau 1.
+
 ## Lancer le projet
 
 ```bash
