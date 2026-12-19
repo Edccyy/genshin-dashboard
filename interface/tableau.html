@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!-- Tableau triable, affiché dans un cadre isolé (iframe).
+     Les zones VARIABLES, ENTETE et LIGNES sont remplies par interface/tableau.py. -->
+<html lang="fr" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root { /*VARIABLES*/ }
+html, body { margin: 0; font-family: var(--police); background: #fff; }
+.wrap { height: var(--hauteur); overflow-y: auto; }
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; color: #1f2937; }
+th { position: sticky; top: 0; z-index: 1; background: var(--primaire); color: #fff; text-align: left;
+    padding: 9px 12px; font-weight: 600; font-size: 12.5px; letter-spacing: .04em; text-transform: uppercase;
+    cursor: pointer; user-select: none; white-space: nowrap; }
+th:hover { background: var(--entete-survol); }
+th:first-child { border-top-left-radius: 10px; }
+th:last-child { border-top-right-radius: 10px; }
+th .arrow { display: inline-block; width: 12px; margin-left: 4px; opacity: .9; }
+th.asc .arrow::after { content: "▲"; font-size: 9px; }
+th.desc .arrow::after { content: "▼"; font-size: 9px; }
+td { padding: 8px 12px; border-bottom: 1px solid var(--trait-clair); vertical-align: middle; }
+td:first-child { font-weight: 600; color: var(--texte); }
+td:nth-child(2), td:nth-child(4), td:nth-child(6), td:nth-child(7) { white-space: nowrap; }
+tbody tr:nth-child(even) td { background: var(--zebre); }
+tbody tr:hover td { background: var(--pastel); }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 7px; }
+.pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
+    margin: 1px 4px 1px 0; white-space: nowrap; }
+.star5 { color: var(--etoile5); letter-spacing: 1px; }
+.star4 { color: var(--etoile4); letter-spacing: 1px; }
+.grade { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--texte); white-space: nowrap; }
+.grade i { font-style: normal; color: #fff; width: 22px; height: 22px; border-radius: 6px; display: grid;
+    place-items: center; font-size: 12px; }
+.grade small { color: var(--texte-discret); font-weight: 500; font-size: .75em; }
+</style>
+</head>
+<body>
+<div class="wrap"><table><thead><tr><!--ENTETE--></tr></thead><tbody><!--LIGNES--></tbody></table></div>
+<script>
+const ths = document.querySelectorAll("th");
+const tbody = document.querySelector("tbody");
+ths.forEach((th, i) => th.addEventListener("click", () => {
+  const num = th.dataset.type === "num";
+  // 1er clic : A→Z pour le texte, du plus grand au plus petit pour les chiffres ; 2e clic : inverse
+  const dir = th.classList.contains("asc") ? "desc" : th.classList.contains("desc") ? "asc" : (num ? "desc" : "asc");
+  ths.forEach(h => h.classList.remove("asc", "desc"));
+  th.classList.add(dir);
+  const val = tr => tr.children[i].dataset.v;
+  const name = tr => tr.children[0].dataset.v;
+  const rows = [...tbody.rows].sort((a, b) => {
+    const x = val(a), y = val(b);
+    if (x === "" && y !== "") return 1;          // cellules vides toujours en bas
+    if (y === "" && x !== "") return -1;
+    let c = num ? parseFloat(x) - parseFloat(y) : x.localeCompare(y, "fr", {sensitivity: "base"});
+    if (dir === "desc") c = -c;
+    return c !== 0 ? c : name(a).localeCompare(name(b), "fr");   // égalité : ordre alphabétique
+  });
+  rows.forEach(r => tbody.appendChild(r));
+}));
+</script>
+</body>
+</html>

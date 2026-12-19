@@ -1,7 +1,7 @@
 """Convertit la clé JSON du compte de service Google en secrets Streamlit.
 
 Utilisation (dans le dossier du dashboard) :
-    python make_secrets.py "C:\\Users\\thoma\\Downloads\\ma-cle.json"
+    python outils/creer_secrets.py "chemin\\vers\\ma-cle.json"
 
 Résultat :
   - écrit .streamlit/secrets.toml (secrets locaux, jamais envoyés sur GitHub) ;
@@ -24,12 +24,12 @@ def toml_str(value: str) -> str:
 
 def main() -> None:
     if len(sys.argv) != 2:
-        sys.exit('Usage : python make_secrets.py "chemin\\vers\\la-cle.json"')
+        sys.exit('Usage : python outils/creer_secrets.py "chemin\\vers\\la-cle.json"')
     key = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
     if key.get("type") != "service_account":
         sys.exit("Ce fichier n'est pas une clé de compte de service Google.")
 
-    secrets_path = Path(__file__).parent / ".streamlit" / "secrets.toml"
+    secrets_path = Path(__file__).resolve().parent.parent / ".streamlit" / "secrets.toml"
     sheet_id = ""
     if secrets_path.exists():
         m = re.search(r'^sheet_id\s*=\s*"([^"]+)"', secrets_path.read_text(encoding="utf-8"), re.M)

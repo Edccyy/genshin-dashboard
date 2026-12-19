@@ -53,20 +53,46 @@ déployée en ligne, alimentée en direct par un **Google Sheet** privé.
 
 ```mermaid
 flowchart LR
-    GS[(Google Sheet privé)] -- "API Drive<br/>lecture seule" --> DATA[data.py<br/>chargement, nettoyage,<br/>calcul des notes]
-    SEC[[Secrets Streamlit<br/>ID du Sheet · clé du compte de service<br/>codes d'accès · couleurs]] --> DATA
-    SEC --> APP
-    DATA -- "cache 5 min" --> APP[app.py<br/>interface Streamlit + Plotly]
-    TH[themes.py<br/>thèmes de couleurs] --> APP
-    APP --> U((Navigateur))
+    GS[(Google Sheet privé)] -- "API Drive<br/>lecture seule" --> DON
+    SEC[[Secrets Streamlit<br/>ID du Sheet · clé du compte de service<br/>codes d'accès · couleurs]] --> CONF
+    subgraph noyau ["noyau : logique, sans affichage"]
+        CONF[configuration] --> DON[donnees]
+        DON --> NOT[notation]
+        CONX[connexion]
+    end
+    subgraph interface ["interface : affichage"]
+        STY[style.css + couleurs] --> COMP[composants · graphiques · tableau]
+        BAR[barre latérale]
+    end
+    DON -- "cache 5 min" --> APP[app.py]
+    CONX --> BAR --> APP
+    APP --> VG[vues/vue_globale] & FP[vues/fiche_personnage]
+    COMP --> VG & FP
+    NOT --> FP
+    VG & FP --> U((Navigateur))
 ```
 
-| Fichier | Rôle |
-|---|---|
-| `app.py` | Interface : connexion, navigation, pages *Vue globale* et *Fiche personnage*, graphiques, tableau triable |
-| `data.py` | Lecture du Sheet (compte de service ou lien public), normalisation des colonnes, détection des joueurs, calcul des notes |
-| `themes.py` | Système de couleurs : 2 couleurs par profil, toutes les teintes en sont dérivées |
-| `make_secrets.py` | Convertit la clé JSON Google en secrets Streamlit, sans l'envoyer nulle part |
+```
+app.py                      point d'entrée : chargement, thème, barre latérale, choix de la vue
+noyau/                      logique métier, sans aucun affichage (testable seule)
+  configuration.py          lecture des secrets et variables d'environnement
+  donnees.py                téléchargement du Sheet, nettoyage, détection des joueurs
+  notation.py               note sur 10, rangs, objectifs de progression
+  connexion.py              vérification profil + code, profils autorisés
+  texte.py                  normalisation (accents, casse, ponctuation)
+interface/                  affichage
+  style.css · style.py      feuille de style (couleurs en variables CSS) et injection
+  couleurs.py               thèmes : 2 couleurs par profil, toutes les teintes en sont dérivées
+  composants.py             cartes, bandeau, KPI, pastilles, étoiles, badges de rang
+  graphiques.py             anneaux, barres des rôles, jauges (Plotly)
+  tableau.py · tableau.html tableau triable par clic sur les en-têtes
+  barre_laterale.py         connexion, choix du profil, navigation, filtres
+vues/                       pages
+  vue_globale.py            KPI, top 3, répartitions, rôles, tableau détaillé
+  fiche_personnage.py       fiche, jauges, objectifs « À améliorer »
+outils/creer_secrets.py     convertit la clé JSON Google en secrets Streamlit, en local
+tests/                      tests automatiques (pytest)
+```
 
 ## Choix techniques
 
@@ -77,6 +103,8 @@ flowchart LR
 - **Compte de service Google en lecture seule** : le Sheet reste privé, partagé uniquement avec ce compte.
 - **Noms de colonnes tolérants** (accents, casse, ponctuation) pour résister aux modifications du Sheet.
 - **Cache versionné** : les données sont rechargées automatiquement quand leur structure change.
+- **Code découpé en couches** : la logique (`noyau/`) ne dépend pas de l'affichage et est couverte par des tests ;
+  l'interface (`interface/`, `vues/`) ne fait qu'afficher.
 - **Recette / prod** : un dossier de test local (bandeau « RECETTE ») et une version de production
   identique au dépôt ; rien n'est mis en ligne sans validation.
 
@@ -103,8 +131,15 @@ streamlit run app.py
 GENSHIN_XLSX=classeur.xlsx streamlit run app.py
 ```
 
-Pour lire un Google Sheet, copier `secrets.example.toml` vers `.streamlit/secrets.toml` et le compléter
-(ou utiliser `python make_secrets.py chemin/vers/cle.json`).
+Pour lire un Google Sheet, copier `secrets.exemple.toml` vers `.streamlit/secrets.toml` et le compléter
+(ou utiliser `python outils/creer_secrets.py chemin/vers/cle.json`).
+
+Tests automatiques (calcul des notes, objectifs, connexion, nettoyage des données) :
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest
+```
 
 ## Déploiement
 

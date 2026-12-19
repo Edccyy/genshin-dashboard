@@ -1,0 +1,163 @@
+/* Style du dashboard.
+   Les couleurs sont des variables (--accent, --primaire…) calculées dans interface/style.py
+   à partir du thème du profil affiché : ce fichier ne contient aucune couleur de joueur. */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* ── Base ── */
+html, body, .stApp, .stApp p, .stApp span, .stApp div, .stApp label, .stApp input { font-family: var(--police); }
+.stApp { background: var(--fond); }
+.stApp [data-testid="stIconMaterial"], .stApp .material-symbols-rounded {
+    font-family: "Material Symbols Rounded" !important; }
+header[data-testid="stHeader"], footer, #MainMenu { display: none; }
+section[data-testid="stSidebar"] [data-testid="stElementContainer"]:has(iframe),
+section[data-testid="stSidebar"] .element-container:has(iframe) { display: none; }
+.block-container { padding: 0 1.75rem 2rem 1.75rem; max-width: 1680px; }
+[data-testid="stVerticalBlock"], [data-testid="stHorizontalBlock"] { gap: 1.1rem; }
+[data-testid="stSelectbox"] [data-baseweb="select"] > div { border-radius: 10px; border-color: var(--trait); }
+
+/* ── Barre latérale ── */
+section[data-testid="stSidebar"] { background: linear-gradient(180deg, var(--primaire) 0%, var(--primaire-sombre) 100%); }
+section[data-testid="stSidebar"] [data-testid="stSidebarHeader"] { display: none; }
+section[data-testid="stSidebar"] > div { padding-top: 0; }
+section[data-testid="stSidebar"] label p { color: rgba(255,255,255,.92) !important; font-size: .92rem; font-weight: 500; }
+section[data-testid="stSidebar"] hr { border-color: rgba(255,255,255,.15); margin: .9rem 0 .5rem 0; }
+section[data-testid="stSidebar"] [data-baseweb="select"] > div { background: #fff; border: none; border-radius: 9px; }
+section[data-testid="stSidebar"] [data-baseweb="tag"] { background: var(--accent) !important; border-radius: 6px; }
+section[data-testid="stSidebar"] [data-baseweb="tag"] span { color: #fff !important; }
+section[data-testid="stSidebar"] .stButton button { background: rgba(255,255,255,.08); color: #fff;
+    border: 1px solid rgba(255,255,255,.22); border-radius: 9px; width: 100%; font-weight: 500;
+    transition: all .15s; }
+section[data-testid="stSidebar"] .stButton button:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+section[data-testid="stSidebar"] .stButton button p { color: #fff !important; }
+section[data-testid="stSidebar"] .stButton button[kind="primary"] { background: var(--accent); border-color: var(--accent);
+    font-weight: 700; padding: .55rem; }
+section[data-testid="stSidebar"] .stButton button[kind="primary"]:hover { background: var(--accent-survol); }
+section[data-testid="stSidebar"] [data-testid="stForm"] { padding: 0; }
+section[data-testid="stSidebar"] [data-testid="stTextInput"] input { background: #fff; border-radius: 9px; }
+section[data-testid="stSidebar"] button[kind="primaryFormSubmit"] { background: var(--accent); border-color: var(--accent);
+    font-weight: 700; width: 100%; }
+section[data-testid="stSidebar"] button[kind="primaryFormSubmit"] p { color: #fff !important; }
+
+.side-brand { display: flex; align-items: center; gap: .7rem; padding: 1.4rem 0 .4rem 0; }
+.side-brand .logo { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--accent), var(--accent-clair)); color: #fff;
+    font-size: 1.2rem; box-shadow: 0 4px 12px var(--accent-halo); }
+.side-brand b { color: #fff; font-size: 1.08rem; font-weight: 700; display: block; line-height: 1.15; }
+.side-brand small { color: rgba(255,255,255,.6); font-size: .74rem; }
+.side-sec { color: rgba(255,255,255,.5); font-size: .68rem; font-weight: 700; letter-spacing: .14em;
+    text-transform: uppercase; margin: 1.3rem 0 .15rem 0; }
+.env-badge { margin-top: 1rem; background: #f59e0b; color: #111827; font-weight: 800; font-size: .8rem;
+    letter-spacing: .08em; text-align: center; padding: .45rem; border-radius: 9px; }
+.login-err { color: #fecaca; font-weight: 600; font-size: .85rem; margin-top: -.3rem; }
+.login-hint { color: rgba(255,255,255,.5); font-size: .75rem; margin-top: .2rem; }
+.who { color: rgba(255,255,255,.85); font-size: .85rem; margin-bottom: .35rem; }
+.who b { color: #fff; }
+
+/* ── Bandeau ── */
+.hdr { background: linear-gradient(110deg, var(--bandeau-debut) 0%, var(--bandeau-fin) 100%); color: #fff;
+    margin: .9rem 0 1rem 0; padding: .85rem 1.6rem; border-radius: 16px;
+    display: flex; justify-content: space-between; align-items: center;
+    box-shadow: 0 10px 30px var(--ombre-bandeau); position: relative; overflow: hidden; }
+.hdr::after { content: ""; position: absolute; right: -60px; top: -80px; width: 260px; height: 260px;
+    border-radius: 50%; background: rgba(255,255,255,.07); }
+.hdr .eyebrow { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; opacity: .7; font-weight: 600; }
+.hdr .ttl { font-size: 1.7rem; font-weight: 800; line-height: 1.15; letter-spacing: -.01em; }
+.hdr .cnt { text-align: right; min-width: 250px; position: relative; z-index: 1; }
+.hdr .cnt .num { font-size: 1.7rem; font-weight: 800; line-height: 1.1; }
+.hdr .cnt .num span { font-size: 1.1rem; font-weight: 500; opacity: .7; }
+.hdr .cnt .lbl { font-size: .78rem; opacity: .8; }
+.hdr .bar { height: 7px; background: rgba(255,255,255,.22); border-radius: 4px; margin-top: .45rem; }
+.hdr .bar i { display: block; height: 100%; background: #fff; border-radius: 4px; }
+
+/* ── Cartes ── */
+[class*="st-key-card_"] { background: #fff !important; border: 1px solid var(--trait) !important;
+    border-radius: 16px !important; padding: 1rem 1.1rem .6rem 1.1rem;
+    box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 4px 14px var(--ombre-carte); }
+[class*="st-key-card_"], [class*="st-key-card_"] [data-testid="stVerticalBlock"] { gap: .5rem; }
+/* Streamlit met une marge négative sous les blocs de texte : on l'annule pour nos blocs */
+[class*="st-key-card_"] [data-testid="stMarkdownContainer"]:has(> .notranslate) { margin-bottom: 0 !important; }
+.stApp .card-title { color: var(--texte); font-size: .98rem !important; font-weight: 700; margin: 0; display: flex;
+    align-items: center; gap: .5rem; }
+.card-title::before { content: ""; width: 4px; height: 16px; border-radius: 2px; background: var(--accent); }
+.stApp .card-sub { color: var(--texte-discret); font-size: .78rem !important; margin: .05rem 0 0 .78rem; line-height: 1.3; }
+
+/* Tailles fixes : cases de la grille, paire Rôles/Détails, grande carte Personnage */
+[class*="st-key-card_pair_"] { height: 455px; min-height: 455px; flex: none; overflow: hidden; }
+[class*="st-key-card_cell_"] { height: 300px; min-height: 300px; flex: none; overflow: hidden; }
+[class*="st-key-card_cell_"] > div:has(.foot) { margin-top: auto; }
+[class*="st-key-card_tall_"] { height: calc(600px + 1.1rem); min-height: calc(600px + 1.1rem); flex: none;
+    overflow: hidden; }
+[data-testid="stColumn"]:has([class*="st-key-card_tall_"]) > div { height: auto !important; }
+
+/* ── KPI ── */
+.kpi { background: #fff; border: 1px solid var(--trait); border-radius: 16px; padding: .8rem 1.2rem; height: 96px;
+    box-sizing: border-box; display: flex; align-items: center; gap: 1rem;
+    box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 4px 14px var(--ombre-carte); margin-bottom: 1rem; }
+.kpi .ico { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
+    background: var(--pastel); color: var(--accent); font-size: 1.35rem; flex: none; }
+.kpi .label { color: var(--texte-discret); font-size: .82rem; font-weight: 500; }
+.kpi .value { color: var(--texte); font-size: 1.65rem; font-weight: 800; line-height: 1.1; }
+.kpi .share { white-space: nowrap; margin-left: auto; color: var(--accent); background: var(--pastel); font-size: .78rem;
+    font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+.kpi.top { flex-direction: column; align-items: stretch; justify-content: center; gap: .05rem; padding: .4rem 1.1rem; }
+.top-row { display: flex; justify-content: space-between; align-items: center; font-size: .86rem; line-height: 1.35;
+    color: var(--texte); }
+
+/* ── Petits éléments : pastilles, étoiles, rangs ── */
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 7px; }
+.pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .74rem;
+    font-weight: 600; margin: 1px 4px 1px 0; white-space: nowrap; }
+.star5 { color: var(--etoile5); letter-spacing: 1px; }
+.star4 { color: var(--etoile4); letter-spacing: 1px; }
+.grade { display: inline-flex; align-items: center; gap: .4rem; font-weight: 700; color: var(--texte); white-space: nowrap; }
+.grade i { font-style: normal; color: #fff; width: 22px; height: 22px; border-radius: 6px; display: grid;
+    place-items: center; font-size: .78rem; }
+.grade small { color: var(--texte-discret); font-weight: 500; font-size: .75em; }
+.grade.big { font-size: 1.5rem; gap: .6rem; }
+.grade.big i { width: 40px; height: 40px; border-radius: 11px; font-size: 1.3rem; }
+
+/* ── Fiche personnage ── */
+.empty-list { color: #dc2626; font-size: .8rem; font-weight: 600; text-align: center; }
+[class*="st-key-card_tall_"] [data-testid="stSelectbox"] { margin-top: .45rem; }
+[class*="st-key-card_tall_"] [data-testid="stButtonGroup"] { margin-top: .45rem; }
+[class*="st-key-card_tall_"] [data-testid="stButtonGroup"] button { padding: 0 .55rem; min-height: 1.75rem; }
+[class*="st-key-card_tall_"] [data-testid="stButtonGroup"] button[aria-pressed="true"],
+[class*="st-key-card_tall_"] [data-testid="stButtonGroup"] button[kind="pillsActive"] {
+    background: var(--accent); border-color: var(--accent); color: #fff; }
+[class*="st-key-card_tall_"] [data-testid="stButtonGroup"] button[aria-pressed="true"] *,
+[class*="st-key-card_tall_"] [data-testid="stButtonGroup"] button[kind="pillsActive"] * { color: #fff; }
+.fiche { text-align: center; padding: .3rem 0 0 0; }
+.fiche .avatar { width: 64px; height: 64px; border-radius: 50%; margin: .4rem auto .4rem auto;
+    display: grid; place-items: center; font-size: 1.9rem; font-weight: 800; color: #fff; }
+.fiche .name { font-size: 1.45rem; font-weight: 800; color: var(--texte); }
+.fiche .sub { color: var(--texte-discret); margin: .15rem 0 .7rem 0; font-size: .92rem; }
+.note-box { display: flex; justify-content: center; margin: .2rem 0 .7rem 0; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: .3rem; }
+.stats div { background: var(--pastel); border-radius: 12px; padding: .55rem; text-align: center; }
+.stats b { display: block; font-size: 1.35rem; color: var(--texte); }
+.stats span { font-size: .75rem; color: var(--texte-discret); }
+.progress-block { margin-top: .9rem; text-align: left; }
+.progress-block .lbl { display: flex; justify-content: space-between; font-size: .8rem; color: var(--texte-discret);
+    margin-bottom: .3rem; }
+.progress-block .lbl b { color: var(--texte); }
+.pbar { height: 8px; background: var(--pastel); border-radius: 4px; overflow: hidden; }
+.pbar i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--accent-doux), var(--accent)); }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: .7rem; }
+.split div { border: 1px solid var(--trait); border-radius: 10px; padding: .45rem .6rem; text-align: center; }
+.split b { display: block; color: var(--texte); font-size: 1.05rem; }
+.split span { font-size: .72rem; color: var(--texte-discret); }
+.foot { height: 36px; display: flex; justify-content: center; align-items: center; margin-bottom: 10px; }
+.foot .pill { font-size: .85rem; padding: 4px 16px; }
+
+/* ── Liste « À améliorer » ── */
+.todo { color: #374151; font-size: .93rem; }
+.todo ul { margin: .45rem 0 0 0; padding: 0; list-style: none; }
+.todo li { display: block; padding: .4rem .7rem .5rem .7rem; margin: .35rem 0; background: var(--pastel); border-radius: 10px; }
+.todo-top { display: flex; justify-content: space-between; align-items: center; font-size: .88rem; }
+.todo-lvl { color: var(--texte-discret); white-space: nowrap; }
+.todo-lvl b { color: var(--texte); }
+.todo-bar { height: 5px; background: #fff; border-radius: 3px; margin-top: .35rem; overflow: hidden; }
+.todo-bar i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+.todo .ok { color: #16a34a; font-weight: 600; text-align: center; margin-top: 3.2rem; }
+.todo .none { color: var(--texte-discret); font-weight: 500; text-align: center; margin-top: 3.2rem; }

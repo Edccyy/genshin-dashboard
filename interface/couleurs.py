@@ -3,10 +3,14 @@
 Toutes les autres teintes (fonds, dégradés, palettes des graphiques) en sont dérivées,
 ce qui garantit un rendu cohérent. Pour changer l'ambiance d'un joueur, il suffit de
 renseigner ses deux couleurs dans les secrets (section [themes]).
+
+Contient aussi les couleurs fixes : éléments, raretés, priorités des talents, rangs.
 """
 from __future__ import annotations
 
 from dataclasses import dataclass
+
+from noyau.texte import cle
 
 
 def _rgb(hex_color: str) -> tuple[int, int, int]:
@@ -91,6 +95,7 @@ def build_themes(players: list[str], overrides: dict | None = None) -> dict[str,
                         else DEFAULT_PLAYER_THEMES[i % len(DEFAULT_PLAYER_THEMES)])
     return themes
 
+
 # Couleurs proches de celles du jeu, adoucies pour l'écran
 ELEMENT_COLORS = {
     "Pyro": "#ef7a35", "Hydro": "#3fa9f5", "Anémo": "#4fc6a5", "Elecro": "#a77fd6",
@@ -103,3 +108,14 @@ PRIORITY_COLORS = {
 }
 PRIORITY_LABELS = {"N/A": "Inutile", "Optionel": "Optionnel", "Secondaire": "Secondaire",
                    "Prioritaire": "Prioritaire"}
+RANG_COLORS = {"S": "#e9a23b", "A": "#16a34a", "B": "#3b82f6", "C": "#f97316", "D": "#ef4444"}
+GRIS = "#9ca3af"
+
+
+def couleur_element(element: str, defaut: str = GRIS) -> str:
+    """Couleur d'un élément, malgré les variantes d'écriture (« Elecro », « Électro »…)."""
+    return _COULEURS_ELEMENTS.get(cle(element), defaut)
+
+
+_COULEURS_ELEMENTS = {cle(k): v for k, v in ELEMENT_COLORS.items()}
+_COULEURS_ELEMENTS["electro"] = _COULEURS_ELEMENTS["elecro"]
