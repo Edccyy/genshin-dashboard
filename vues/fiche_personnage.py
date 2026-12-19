@@ -16,11 +16,8 @@ COULEUR_NIVEAU = "#6b7280"
 
 
 def _choisir_personnage(possedes: pd.DataFrame) -> pd.Series:
-    """Liste déroulante des personnages possédés, avec leur constellation."""
-    constellation = dict(zip(possedes["Nom"], possedes["Constellation"]))
-    nom = st.selectbox("Personnage", possedes["Nom"], label_visibility="collapsed",
-                       format_func=lambda n: f"{n}  ·  C{int(constellation[n])}"
-                       if pd.notna(constellation[n]) else n)
+    """Liste déroulante des personnages possédés."""
+    nom = st.selectbox("Personnage", possedes["Nom"], label_visibility="collapsed")
     return possedes[possedes["Nom"] == nom].iloc[0]
 
 
