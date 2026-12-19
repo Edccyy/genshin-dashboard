@@ -16,17 +16,9 @@ COULEUR_NIVEAU = "#6b7280"
 
 
 def _choisir_personnage(possedes: pd.DataFrame) -> pd.Series:
-    """Boutons C0 à C6 pour filtrer, puis liste déroulante des personnages."""
-    choix = st.pills("Constellations", [f"C{i}" for i in range(7)], selection_mode="multi",
-                     key="perso_const", label_visibility="collapsed")
-    liste = possedes
-    if choix:
-        liste = possedes[possedes["Constellation"].isin({int(c[1]) for c in choix})]
-    if liste.empty:
-        md(st, '<div class="empty-list">Aucun personnage avec ces constellations.</div>')
-        liste = possedes
-    constellation = dict(zip(liste["Nom"], liste["Constellation"]))
-    nom = st.selectbox("Personnage", liste["Nom"], label_visibility="collapsed",
+    """Liste déroulante des personnages possédés, avec leur constellation."""
+    constellation = dict(zip(possedes["Nom"], possedes["Constellation"]))
+    nom = st.selectbox("Personnage", possedes["Nom"], label_visibility="collapsed",
                        format_func=lambda n: f"{n}  ·  C{int(constellation[n])}"
                        if pd.notna(constellation[n]) else n)
     return possedes[possedes["Nom"] == nom].iloc[0]

@@ -118,15 +118,7 @@ section[data-testid="stSidebar"] button[kind="primaryFormSubmit"] p { color: #ff
 .grade.big i { width: 40px; height: 40px; border-radius: 11px; font-size: 1.3rem; }
 
 /* ── Fiche personnage ── */
-.empty-list { color: #dc2626; font-size: .8rem; font-weight: 600; text-align: center; }
 [class*="st-key-card_tall_"] [data-testid="stSelectbox"] { margin-top: .45rem; }
-[class*="st-key-card_tall_"] [data-testid="stButtonGroup"] { margin-top: .45rem; }
-[class*="st-key-card_tall_"] [data-testid="stButtonGroup"] button { padding: 0 .55rem; min-height: 1.75rem; }
-[class*="st-key-card_tall_"] [data-testid="stButtonGroup"] button[aria-pressed="true"],
-[class*="st-key-card_tall_"] [data-testid="stButtonGroup"] button[kind="pillsActive"] {
-    background: var(--accent); border-color: var(--accent); color: #fff; }
-[class*="st-key-card_tall_"] [data-testid="stButtonGroup"] button[aria-pressed="true"] *,
-[class*="st-key-card_tall_"] [data-testid="stButtonGroup"] button[kind="pillsActive"] * { color: #fff; }
 .fiche { text-align: center; padding: .3rem 0 0 0; }
 .fiche .avatar { width: 64px; height: 64px; border-radius: 50%; margin: .4rem auto .4rem auto;
     display: grid; place-items: center; font-size: 1.9rem; font-weight: 800; color: #fff; }
