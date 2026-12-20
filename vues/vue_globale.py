@@ -70,7 +70,7 @@ def afficher(profil: str, persos: pd.DataFrame, t: Theme) -> None:
         graphiques.afficher(graphiques.barres_roles(possedes, t), "roles")
     with droite, carte("pair"):
         titre_carte("Détails", f"{len(possedes)} personnages · clic sur un en-tête pour trier")
-        colonnes_tableau = ["Nom", "Element", "Rôles", "Arme", "Spécialité", "Rareté"]
+        colonnes_tableau = ["Nom", "Element", "Rôles", "Arme", "Spécialité", "Rareté", "Photo"]
         if est_joueur:
             colonnes_tableau += ["Note", "Rang"]
         tableau_triable(possedes.sort_values("Nom")[colonnes_tableau], t, hauteur=372)

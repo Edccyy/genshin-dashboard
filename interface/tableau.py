@@ -13,13 +13,14 @@ import pandas as pd
 import streamlit as st
 import streamlit.components.v1 as components
 
-from interface.composants import badge_rang, cellule
-from interface.couleurs import Theme, mix
+from interface.composants import badge_rang, cellule, portrait
+from interface.couleurs import Theme, couleur_element, mix
 from interface.style import variables_css
 
 MODELE = Path(__file__).with_name("tableau.html")
 LIBELLES = {"Element": "Élément"}
 COLONNES_NUMERIQUES = {"Rareté", "Note"}
+COLONNES_CACHEES = {"Rang", "Photo"}   # servent à l'affichage d'une autre colonne
 
 
 @lru_cache(maxsize=1)
@@ -39,11 +40,17 @@ def valeur_de_tri(colonne: str, valeur) -> str:
 
 
 def _contenu(colonne: str, perso, t: Theme) -> str:
-    return badge_rang(perso[colonne], perso["Rang"]) if colonne == "Note" else cellule(colonne, perso[colonne], t)
+    if colonne == "Note":
+        return badge_rang(perso["Note"], perso["Rang"])
+    if colonne == "Nom":
+        photo = perso.get("Photo", "")
+        return (f'<span class="nom">{portrait(perso["Nom"], photo, couleur_element(perso["Element"]), 26)}'
+                f'{html.escape(str(perso["Nom"]))}</span>')
+    return cellule(colonne, perso[colonne], t)
 
 
 def tableau_triable(persos: pd.DataFrame, t: Theme, hauteur: int) -> None:
-    colonnes = [c for c in persos.columns if c != "Rang"]
+    colonnes = [c for c in persos.columns if c not in COLONNES_CACHEES]
     entete = "".join(
         f'<th data-type="{"num" if c in COLONNES_NUMERIQUES else "txt"}"'
         f'{" class=asc" if c == "Nom" else ""}>{html.escape(LIBELLES.get(c, c))}<span class="arrow"></span></th>'

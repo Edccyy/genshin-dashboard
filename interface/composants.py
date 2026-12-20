@@ -64,7 +64,8 @@ def kpi_specialite(cible, specialite: str, possedes: int, total: int | None = No
 def kpi_top3(cible, top: pd.DataFrame) -> None:
     medailles = ["🥇", "🥈", "🥉"]
     lignes = "".join(
-        f'<div class="top-row"><span>{medailles[i]} <b>{html.escape(p["Nom"])}</b></span>'
+        f'<div class="top-row"><span>{medailles[i]} {portrait(p["Nom"], p.get("Photo", ""), couleur_element(p["Element"]), 20)}'
+        f'<b>{html.escape(p["Nom"])}</b></span>'
         f'{badge_rang(p["Note"], p["Rang"])}</div>'
         for i, (_, p) in enumerate(top.iterrows()))
     md(cible, f'<div class="kpi top"><div class="label">Top 3 personnages</div>'
@@ -72,6 +73,21 @@ def kpi_top3(cible, top: pd.DataFrame) -> None:
 
 
 # ───────────────────────────── Fragments HTML ─────────────────────────────
+def portrait(nom: str, photo: str, couleur: str, taille: int, classe: str = "") -> str:
+    """Rond avec la photo du personnage, ou son initiale sur fond de couleur.
+
+    Si la photo ne charge pas, le CSS affiche l'initiale à sa place (pseudo-élément
+    ::after, que le navigateur ne dessine que pour une image cassée).
+    """
+    initiale = html.escape(str(nom)[:1].upper())
+    fond = f"background:linear-gradient(135deg,{couleur},{mix(couleur, '#000000', .25)})"
+    image = (f'<img src="{html.escape(photo, quote=True)}" alt="" loading="lazy" referrerpolicy="no-referrer" '
+             f'data-initiale="{initiale}">' if photo else initiale)
+    return (f'<span class="portrait {classe}" style="{fond};width:{taille}px;height:{taille}px;'
+            f'font-size:{taille * 0.44:.0f}px">{image}</span>')
+
+
+
 def pastille(texte: str, couleur: str, pleine: bool = False) -> str:
     style = (f"background:{couleur};color:#fff" if pleine
              else f"background:{mix(couleur, '#ffffff', .85)};color:{mix(couleur, '#000000', .25)}")

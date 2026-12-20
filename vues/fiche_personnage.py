@@ -8,8 +8,8 @@ import streamlit as st
 
 from interface import graphiques
 from interface.composants import (badge_rang, bandeau, carte, element, etoiles, md, pastille,
-                                  specialites, titre_carte)
-from interface.couleurs import PRIORITY_COLORS, PRIORITY_LABELS, GRIS, Theme, couleur_element, mix
+                                  portrait, specialites, titre_carte)
+from interface.couleurs import PRIORITY_COLORS, PRIORITY_LABELS, GRIS, Theme, couleur_element
 from noyau import notation
 
 COULEUR_NIVEAU = "#6b7280"
@@ -30,8 +30,7 @@ def _fiche(perso: pd.Series, t: Theme) -> str:
     pts_niveau, pts_talents = notation.detail_note(perso)
     atteints, total, progression = notation.progression(perso)
     return (
-        f'<div class="fiche"><div class="avatar" style="background:linear-gradient(135deg,{couleur},'
-        f'{mix(couleur, "#000000", .25)})">{html.escape(perso["Nom"][:1])}</div>'
+        f'<div class="fiche">{portrait(perso["Nom"], perso.get("Photo", ""), couleur, 64, "avatar")}'
         f'<div class="name">{html.escape(perso["Nom"])}</div>'
         f'<div class="note-box">{badge_rang(perso["Note"], perso["Rang"], grand=True)}</div>'
         f'<div class="sub">{element(perso["Element"])} · {html.escape(str(perso["Arme"]))} · '

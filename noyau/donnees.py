@@ -18,7 +18,7 @@ from noyau import configuration, notation
 from noyau.texte import cle_colonne
 
 # À changer quand la structure des données change : vide le cache de l'app.
-VERSION_DONNEES = "6"
+VERSION_DONNEES = "7"
 
 SPECIALITES = ["Lunar", "Stellar", "Hexe"]
 ONGLET_REFERENTIEL = "Perso"
@@ -90,6 +90,12 @@ def renommer_colonnes(df: pd.DataFrame, correspondance: dict[str, str]) -> pd.Da
     return df.loc[:, ~df.columns.duplicated()]
 
 
+def adresse_photo(valeur) -> str:
+    """Adresse d'image utilisable, ou chaîne vide (seules les adresses http(s) sont gardées)."""
+    texte = "" if pd.isna(valeur) else str(valeur).strip()
+    return texte if texte.lower().startswith(("https://", "http://")) else ""
+
+
 def nettoyer_referentiel(brut: pd.DataFrame) -> pd.DataFrame:
     df = renommer_colonnes(brut, COLONNES_PERSO).dropna(subset=["Nom"]).copy()
     for col in df.select_dtypes(include=["object", "string"]).columns:
@@ -97,6 +103,7 @@ def nettoyer_referentiel(brut: pd.DataFrame) -> pd.DataFrame:
     for col in ["Attaque", "Compétence", "Déchaînement"]:
         df[col] = df[col].fillna("N/A")
     df["Rôles"] = df["Rôles"].fillna("")
+    df["Photo"] = df["Url photo"].apply(adresse_photo) if "Url photo" in df.columns else ""
     df["Roles_list"] = df["Rôles"].apply(lambda s: [r.strip() for r in s.split("/") if r.strip()])
     df["Spécialité"] = df.apply(
         lambda perso: " / ".join(s for s in SPECIALITES if str(perso.get(s, "")).strip().lower() == "oui"),

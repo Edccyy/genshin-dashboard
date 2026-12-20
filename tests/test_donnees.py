@@ -49,3 +49,15 @@ def test_assemblage():
 def test_couleur_des_elements_malgre_l_orthographe():
     assert couleur_element("Elecro") == couleur_element("Électro")
     assert couleur_element("Inconnu") == "#9ca3af"
+
+
+def test_adresse_photo():
+    assert donnees.adresse_photo(" https://exemple.fr/a.webp ") == "https://exemple.fr/a.webp"
+    assert donnees.adresse_photo("javascript:alert(1)") == ""
+    assert donnees.adresse_photo(float("nan")) == ""
+    assert donnees.adresse_photo("") == ""
+
+
+def test_colonne_photo_absente():
+    profils = donnees.assembler({"Perso": REFERENTIEL, "Joueur1": JOUEUR})
+    assert (profils["Global"]["Photo"] == "").all()

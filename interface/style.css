@@ -101,6 +101,7 @@ section[data-testid="stSidebar"] button[kind="primaryFormSubmit"] p { color: #ff
 .kpi .share { white-space: nowrap; margin-left: auto; color: var(--accent); background: var(--pastel); font-size: .78rem;
     font-weight: 700; padding: 3px 10px; border-radius: 999px; }
 .kpi.top { flex-direction: column; align-items: stretch; justify-content: center; gap: .05rem; padding: .4rem 1.1rem; }
+.top-row .portrait { margin: 0 .35rem 0 .15rem; }
 .top-row { display: flex; justify-content: space-between; align-items: center; font-size: .86rem; line-height: 1.35;
     color: var(--texte); }
 
@@ -120,8 +121,7 @@ section[data-testid="stSidebar"] button[kind="primaryFormSubmit"] p { color: #ff
 /* ── Fiche personnage ── */
 [class*="st-key-card_tall_"] [data-testid="stSelectbox"] { margin-top: .45rem; }
 .fiche { text-align: center; padding: .3rem 0 0 0; }
-.fiche .avatar { width: 64px; height: 64px; border-radius: 50%; margin: .4rem auto .4rem auto;
-    display: grid; place-items: center; font-size: 1.9rem; font-weight: 800; color: #fff; }
+.fiche .avatar { display: grid; margin: .4rem auto .4rem auto; box-shadow: 0 0 0 3px #fff, 0 2px 8px rgba(16,24,40,.18); }
 .fiche .name { font-size: 1.45rem; font-weight: 800; color: var(--texte); }
 .fiche .sub { color: var(--texte-discret); margin: .15rem 0 .7rem 0; font-size: .92rem; }
 .note-box { display: flex; justify-content: center; margin: .2rem 0 .7rem 0; }
@@ -153,3 +153,11 @@ section[data-testid="stSidebar"] button[kind="primaryFormSubmit"] p { color: #ff
 .todo-bar i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
 .todo .ok { color: #16a34a; font-weight: 600; text-align: center; margin-top: 3.2rem; }
 .todo .none { color: var(--texte-discret); font-weight: 500; text-align: center; margin-top: 3.2rem; }
+
+/* ── Portraits : photo du personnage, ou initiale si la photo manque ou ne charge pas ── */
+.portrait { position: relative; display: inline-grid; place-items: center; border-radius: 50%; overflow: hidden;
+    color: #fff; font-weight: 800; vertical-align: middle; flex: none; }
+.portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: inherit;
+    color: transparent; }
+.portrait img::after { content: attr(data-initiale); position: absolute; inset: 0; display: grid; place-items: center;
+    background: inherit; color: #fff; font-weight: 800; }
